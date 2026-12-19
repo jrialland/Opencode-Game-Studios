@@ -10,8 +10,8 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references dialogue, lore entries, item descriptions, in-game text)
-- [ ] `tools:` reads Read, Glob, Grep, Write, Edit and `disallowedTools:` lists Bash — text authoring only, no shell or code execution
-- [ ] Model tier is `inherit` — frontmatter `model:` reads exactly `inherit` (tiers: `.claude/docs/model-tiers.md`)
+- [ ] `permissions` allow Read, Glob, Grep, Write, Edit and `permissions` deny `shell` — text authoring only, no shell or code execution
+- [ ] Inherits the session model - no model: pinned in agent frontmatter (see .opencode/docs/model-tiers.md)
 - [ ] Agent definition does not claim authority over narrative structure, world rules, or UX copy direction
 
 ---

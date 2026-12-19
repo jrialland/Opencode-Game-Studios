@@ -11,7 +11,7 @@ older releases are not supported.
 
 Use GitHub's private vulnerability reporting instead:
 
-**[Report a vulnerability →](https://github.com/Donchitos/Claude-Code-Game-Studios/security/advisories/new)**
+**Report a vulnerability privately to the repository maintainers** using the hosting platform's private security advisory flow.
 
 Include as much detail as possible:
 - Description of the vulnerability and what it affects
@@ -26,39 +26,41 @@ Include as much detail as possible:
 
 ## What Is In Scope
 
-CCGS is a **local development tool** — it installs shell hooks and coordinates
-AI agents that run directly on your machine. Security issues are primarily about
-contributed code that executes in users' environments without their awareness.
+OGS is a **local development tool** - it ships a TypeScript plugin and helper
+scripts that coordinate AI agents running directly on your machine. Security
+issues are primarily about contributed code that executes in users' environments
+without their awareness.
 
 ### High Severity
-- Hooks (`.claude/hooks/*.sh`) that execute malicious or undisclosed shell
+- Plugin code (`.opencode/plugins/studios/`) or helper scripts (`.opencode/scripts/*.sh`) that execute malicious or undisclosed shell
   commands on user machines
 - Skills or agents that exfiltrate environment variables, API keys, or secrets
-- Prompt injection via skill or agent definitions that causes Claude to bypass
+- Prompt injection via skill or agent definitions that causes the model to bypass
   safety measures or take unauthorized destructive actions
 - Contributions that silently alter behavior in ways users cannot audit
 
 ### Medium Severity
 - Skills that make undisclosed outbound network requests
 - Agent definitions that escalate permissions or bypass user confirmation prompts
-- Hook patterns that behave differently across platforms to conceal behavior
+- Plugin validators or helper scripts that behave differently across platforms to conceal behavior
 - Skills that write outside their documented scope without an explicit user
   approval step
 
 ### Out of Scope
-- The behavior of Claude or the Claude Code CLI itself
-  (report to [Anthropic](https://www.anthropic.com/security))
-- Bugs in the user's Claude Code installation or editor extension
+- The behavior of the OpenCode CLI itself
+  (report it to the OpenCode maintainers through their security policy)
+- Bugs in the user's OpenCode installation or editor extension
 - Theoretical vulnerabilities with no realistic attack path
 - Issues requiring physical access to the user's machine
 
 ## Security Guidelines for Contributors
 
-When contributing hooks, skills, or agents:
+When contributing plugin validators, helper scripts, skills, or agents:
 
-- **Hooks must be POSIX-compatible** — use `grep -E`, not `grep -P`; avoid
-  platform-specific syntax that behaves differently across operating systems
-- **No silent network calls** from hooks or skills unless explicitly documented
+- **Helper scripts must be POSIX-compatible** - use `grep -E`, not `grep -P`; avoid
+  platform-specific syntax that behaves differently across operating systems.
+  Plugin validators run through Node and should use cross-platform APIs.
+- **No silent network calls** from plugin code, helper scripts, or skills unless explicitly documented
   and opt-in by the user
 - **No reading secrets or environment variables** beyond what is minimally
   required and clearly documented in the skill's header

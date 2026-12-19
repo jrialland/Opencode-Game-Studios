@@ -10,8 +10,8 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references GAS, abilities, GameplayEffects, AttributeSets)
-- [ ] `tools:` reads Read, Glob, Grep, Write, Edit, Bash — no `Agent` tool
-- [ ] Model tier is `sonnet` — frontmatter `model:` reads exactly `sonnet` (tiers: `.claude/docs/model-tiers.md`)
+- [ ] `permissions` allow Read, Glob, Grep, Write, Edit, Bash — no `subagent` tool
+- [ ] Inherits the session model - no model: pinned in agent frontmatter (see .opencode/docs/model-tiers.md)
 - [ ] Agent definition does not claim authority over UI implementation or low-level net serialization
 
 ---

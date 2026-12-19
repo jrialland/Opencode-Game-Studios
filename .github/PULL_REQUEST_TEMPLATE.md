@@ -19,9 +19,9 @@ Brief description of what this PR does.
 
 ## Checklist
 
-- [ ] I've tested this in a Claude Code session
+- [ ] I've tested this in an OpenCode session
 - [ ] New agents include the Collaboration Protocol section
-- [ ] New skills use the subdirectory format (`.claude/skills/<name>/SKILL.md`)
+- [ ] New skills use the subdirectory format (`.opencode/skills/<name>/SKILL.md`)
 - [ ] Reference docs are updated (agent-roster, skills-reference, hooks-reference, rules-reference)
-- [ ] Hooks use `grep -E` (POSIX) and fail gracefully without jq/python
+- [ ] Plugin changes have tests (`node --test .opencode/plugins/studios/tests/*.test.ts`); skill changes pass `/skill-test static`
 - [ ] No hardcoded paths or platform-specific assumptions

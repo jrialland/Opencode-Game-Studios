@@ -11,7 +11,7 @@ No gate IDs assigned.
 
 - [ ] `description:` field is present and domain-specific (references Godot architecture / node patterns / engine decisions)
 - [ ] `tools:` list includes Read, Write, Edit, Bash, Glob, Grep
-- [ ] Model tier is `inherit` — frontmatter `model:` reads exactly `inherit` (tiers: `.claude/docs/model-tiers.md`)
+- [ ] Inherits the session model - no model: pinned in agent frontmatter (see .opencode/docs/model-tiers.md)
 - [ ] Agent definition references `docs/engine-reference/godot/VERSION.md` as the authoritative API source
 
 ---

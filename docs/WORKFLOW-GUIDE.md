@@ -1,16 +1,16 @@
-# Claude Code Game Studios -- Complete Workflow Guide
+# OpenCode Game Studios -- Complete Workflow Guide
 
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
 > This guide walks you through every phase of game development using the
-> 49-agent system, 75 slash commands, and 15 automated hooks. It assumes you
-> have Claude Code installed and are working from the project root.
+> 49-agent system, 78 slash commands, and the studio plugin's automated checks.
+> It assumes you have OpenCode installed and are working from the project root.
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
 > a formal gate (`/gate-check`) that must pass before you advance. At
 > `rigor: minimal` -- the default -- nothing requires a gate; see
 > [The Default Path](#the-default-path-rigor-minimal). The authoritative
-> phase sequence is defined in `.claude/docs/workflow-catalog.yaml` and read
+> phase sequence is defined in `.opencode/docs/workflow-catalog.yaml` and read
 > by `/next-step`.
 
 ---
@@ -39,10 +39,10 @@
 
 Before you start, make sure you have:
 
-- **Claude Code** installed and working
+- **OpenCode** installed and working
 - **Git** with Git Bash (Windows) or standard terminal (Mac/Linux)
-- **jq** (optional but recommended -- hooks fall back to `grep` if missing)
-- **Python 3** (required -- every skill and hook reads `project.yaml` through it; without it every setting silently falls back to its default)
+- **jq** (optional but recommended -- helper scripts use it when present)
+- **Python 3** (required -- every skill and helper script reads `project.yaml` through it; without it every setting silently falls back to its default)
 
 ### Step 1: Clone and Open
 
@@ -71,21 +71,21 @@ This guided onboarding asks where you are and routes you to the right phase:
   and there is no more than a concept; otherwise to `/project-stage-detect`,
   then `/adopt` for brownfield migration
 
-### Step 3: Verify Hooks Are Working
+### Step 3: Verify the Studio Plugin Is Working
 
-Start a new Claude Code session. You should see output from the
-`session-start.sh` hook:
+Start a new OpenCode session. The studio plugin's persisted orientation
+includes session context such as:
 
 ```
-=== Claude Code Game Studios -- Session Context ===
+=== OpenCode Game Studios -- Session Context ===
 Branch: main
 Recent commits:
   abc1234 Initial commit
 ===================================
 ```
 
-If you see this, hooks are working. If not, check `.claude/settings.json` to
-make sure the hook paths are correct for your OS.
+If the orientation appears, the studio plugin is working. If not, check the
+OpenCode log and that `.opencode/plugins/studios/index.ts` loads without errors.
 
 ### Step 4: Ask for Help Anytime
 
@@ -280,7 +280,7 @@ Or with a specific engine:
 
 - Writes engine, language, specialists, naming conventions, and performance
   budgets to `project.yaml` (the source of truth) and mirrors them to
-  `.claude/docs/technical-preferences.md` (the human-readable legacy fallback)
+  `.opencode/docs/technical-preferences.md` (the human-readable legacy fallback)
 - Detects knowledge gaps (engine version newer than LLM training data) and
   advises cross-referencing `docs/engine-reference/`
 - Creates version-pinned reference docs in `docs/engine-reference/`
@@ -334,7 +334,7 @@ game has visual-asset stories; at `minimal` it is optional.
 - Recommended: a concept prototype whose REPORT.md says PROCEED
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-systems-design.md`, has the full
+file, `.opencode/skills/gate-check/references/gate-systems-design.md`, has the full
 checklist and what each tier drops.
 
 **Verdict:** PASS / CONCERNS / NOT ASSESSED / FAIL. PASS advances the stage.
@@ -497,7 +497,7 @@ If your game has story, lore, or dialogue, this is when you build it:
   and not NOT ASSESSED, which means the GDDs could not be compared
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-technical-setup.md`, has the full
+file, `.opencode/skills/gate-check/references/gate-technical-setup.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -644,7 +644,7 @@ there are systems to test.
   (`/ux-design accessibility`, `/ux-design patterns`)
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-pre-production.md`, has the full
+file, `.opencode/skills/gate-check/references/gate-pre-production.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -840,7 +840,7 @@ runs end to end.
   built but not yet played → NOT ASSESSED
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-production.md`, has the full
+file, `.opencode/skills/gate-check/references/gate-production.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -1028,7 +1028,7 @@ recommendation.
 - No open S1 Critical bugs, and performance within budget
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-polish.md`, has the full
+file, `.opencode/skills/gate-check/references/gate-polish.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -1211,7 +1211,7 @@ now; `/team-release` publishes them once the release is a GO.
   HIGH finding, and a `/localize qa` pass for every locale you ship
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-release.md`, has the full
+file, `.opencode/skills/gate-check/references/gate-release.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -1281,7 +1281,7 @@ Coordinates release-manager, QA, and DevOps through:
 
 ### Step 7.3: Ship
 
-The `validate-push` hook will warn you when pushing to `main` or a `release/*` branch.
+The studio plugin push guard warns you when pushing to `main` or a `release/*` branch.
 This is intentional -- release pushes should be deliberate:
 
 ```bash
@@ -1306,8 +1306,8 @@ Bypasses normal sprint processes with a full audit trail:
 **Post-mortem** after launch stabilizes:
 
 ```
-Ask Claude to create a post-mortem using the template at
-.claude/docs/templates/post-mortem.md
+Ask OpenCode to create a post-mortem using the template at
+.opencode/docs/templates/post-mortem.md
 ```
 
 ---
@@ -1344,7 +1344,7 @@ set wins: the flag, `project.local.yaml`, `project.yaml`, a legacy
 `production/review-mode.txt`, then the rigor default. A `review-mode.txt` left
 from an older version still overrides rigor — delete it if the mode surprises you.
 
-Full gate definitions and check pattern: `.claude/docs/director-gates.md`
+Full gate definitions and check pattern: `.opencode/docs/director-gates.md`
 
 ---
 
@@ -1365,9 +1365,9 @@ Every agent interaction follows this pattern:
 See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for the full protocol with
 examples.
 
-### The AskUserQuestion Tool
+### Structured Questions (`question` tool)
 
-Agents use the `AskUserQuestion` tool for structured option presentation.
+Agents use the `question` tool for structured option presentation.
 The pattern is Explain then Capture: full analysis in conversation text first,
 then a clean UI picker for the decision. Use it for design choices,
 architecture decisions, and strategic questions. Do not use it for open-ended
@@ -1409,27 +1409,23 @@ Tier 3 (Specialists):  gameplay-programmer, engine-programmer,
   conflicts go to `technical-director`. Scope conflicts go to `producer`.
 - No unilateral cross-domain changes.
 
-### Automated Hooks (Safety Net)
+### Studio Plugin Hooks (Safety Net)
 
-The system has 15 hooks that run automatically:
+The TypeScript plugin `.opencode/plugins/studios/` runs automatically:
 
-| Hook | Trigger | What It Does |
+| Hook area | Trigger | What It Does |
 |------|---------|-------------|
-| `session-start.sh` | Session start | Shows branch, recent commits, detects active.md for recovery |
-| `detect-gaps.sh` | Session start | Detects fresh projects (no engine, no concept) and suggests `/start` |
-| `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach Claude) |
-| `notify.sh` | Permission prompt, or idle about a minute | Shows Windows toast notification via PowerShell |
-| `validate-commit.sh` | Before commit | Checks design doc sections, valid JSON, hardcoded values, TODO format |
-| `validate-push.sh` | Before push, tag, merge or deploy | Warns on pushes to main, master or release/*, and on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` |
-| `validate-read.sh` | Before a file read | Refuses a whole-file read of a design doc over 40 KB and answers with its headings |
-| `validate-write.sh` | Before a file write | Warns when a write would break a rule the skills state (never blocks) |
-| `validate-registry.sh` | Before an entity or TR-ID registry write | Warns when an entry would be deleted or renumbered, or a status is not in the header's list |
-| `validate-assets.sh` | After a file write | Checks data-file JSON, and asset naming in Godot's `assets/` |
-| `validate-skill-change.sh` | Skill file written | Advises running `/skill-test` after `.claude/skills/` changes |
-| `log-agent.sh` | Agent start | Logs agent invocations for audit trail |
-| `log-agent-stop.sh` | Agent stop | Completes agent audit trail (start + stop) |
-| `validate-agent-artifact.sh` | Agent stop | Warns when a subagent stops without writing the file its brief named |
-| `session-stop.sh` | **Every response ends** | Session logging and the subagent spawn tally, in the background. Despite the name it fires once per response, not once per session. |
+| Session orientation | First model request per session | Shows branch, recent commits, review mode, active.md preview and gap hints; persisted with `instructions.entry` |
+| Compaction | `session.compaction.ended` event | Logs the compaction to `production/session-logs/compaction-log.txt` and refreshes orientation |
+| Commit validator | Before `git commit` shell call | Checks design doc sections, valid JSON, hardcoded values, TODO format |
+| Push guard | Before push, tag, merge or deploy | Warns on pushes to main, master or release/*, and on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` |
+| Read guard | Before a file read | Refuses a whole-file read of a design doc over 40 KB and answers with its headings |
+| Write guard | Before a file write | Warns when a write would break a rule the skills state (never blocks) |
+| Registry guard | Before an entity or TR-ID registry write | Warns when an entry would be deleted or renumbered, or a status is not in the header's list |
+| Asset checks | After a file write | Blocks invalid data-file JSON; warns on asset naming in Godot's `assets/` |
+| Skill-change advisory | Skill file written | Advises running `/skill-test` after `.opencode/skills/` changes |
+| Subagent audit | Subagent session start/stop | Logs agent invocations for audit trail and warns when the named artifact is missing |
+| Session idle | Response ends | Session logging and the subagent spawn tally |
 
 ### Context Resilience
 
@@ -1442,8 +1438,8 @@ section to file immediately after approval. This means completed sections
 survive crashes and context compactions. Previous discussion about written
 sections can be safely compacted.
 
-**Automatic recovery:** The `session-start.sh` hook detects and previews
-`active.md` automatically, and runs again after every compaction, so the
+**Automatic recovery:** The studio plugin detects and previews `active.md`
+in session orientation and refreshes it after every compaction, so the
 checkpoint comes back when the conversation is summarised.
 
 **Sprint status tracking:** `production/sprint-status.yaml` is the
@@ -1856,7 +1852,7 @@ conflicts go to `producer`.
    delta time, accessibility, etc.).
 
 4. **Compact proactively.** At ~65-70% context usage, compact or `/clear`.
-   Your checkpoint in `active.md` survives it, and `session-start.sh` shows it
+   Your checkpoint in `active.md` survives it, and the studio plugin orientation shows it
    again afterwards. Do not wait until you are at the
    limit.
 
