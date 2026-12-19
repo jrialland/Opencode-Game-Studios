@@ -1,5 +1,9 @@
 # OpenCode Game Studios
 
+> **Fork notice:** This project is a fork of
+> [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios),
+> adapted for OpenCode.
+
 Describe a game. OpenCode asks a few questions, writes a one-page brief, and
 builds a playable browser game from it. Then you change it, grow it and finish
 it, one step at a time.
